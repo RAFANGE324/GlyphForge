@@ -1,0 +1,40 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GlyphForge 1.2</title><link rel="stylesheet" href="style.css"></head><body><main>
+<h1>GlyphForge</h1>
+<p>Генератор отдельных символов для Scratch и PenguinMod. Поддерживает кириллицу, включая русский и украинский алфавиты. Работает прямо в браузере — текст и шрифт никуда не отправляются.</p>
+<div class="panel">
+<div class="grid">
+<div><label for="uiLang">Язык интерфейса</label><select id="uiLang"><option value="ru">Русский</option><option value="uk">Українська</option><option value="en">English</option></select></div>
+<div><label for="charSet">Набор символов</label><select id="charSet">
+<option value="ru">Русский</option><option value="uk">Українська</option><option value="en">English / Latin</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="pl">Polski</option><option value="el">Ελληνικά</option><option value="ar">العربية</option><option value="he">עברית</option><option value="ja">日本語 — Hiragana + Katakana</option><option value="zh">中文 — 常用汉字</option><option value="ko">한국어 — 한글</option><option value="custom">Пользовательский</option></select></div></div>
+<label for="chars">Символы</label>
+<textarea id="chars">АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ
+абвгдеёжзийклмнопрстуфхцчшщъыьэюя
+ҐґЄєІіЇї
+ABCDEFGHIJKLMNOPQRSTUVWXYZ
+abcdefghijklmnopqrstuvwxyz
+0123456789 .,!?-:;()'"…—</textarea>
+<div class="actions">
+<button class="secondary" id="fromText">Взять уникальные символы из текста ниже</button>
+<button class="secondary" id="defaults">Вернуть полный набор</button>
+</div>
+<label for="sample">Текст для извлечения символов</label>
+<textarea id="sample" placeholder="Вставь сюда реплики персонажей..."></textarea>
+<div class="grid">
+<div><label for="font">Шрифт</label><select id="font"><option>Arial</option><option>Verdana</option><option>Georgia</option><option>Times New Roman</option><option>Trebuchet MS</option><option>Courier New</option><option>Impact</option></select></div>
+<div><label for="fontFiles">Загрузить собственный шрифт (TTF / OTF / ZIP)</label><input id="fontFiles" type="file" accept=".ttf,.otf,.zip" multiple><p class="note" id="fontStatus">TTF/OTF загружаются напрямую. ZIP должен содержать файлы TTF/OTF.</p></div>
+<div><label for="size">Размер шрифта (px)</label><input id="size" type="number" min="8" max="256" value="48"></div>
+<div><label for="cellW">Ширина изображения (px)</label><input id="cellW" type="number" min="16" max="512" value="64"></div>
+<div><label for="cellH">Высота изображения (px)</label><input id="cellH" type="number" min="16" max="512" value="64"></div>
+<div><label for="color">Цвет символа</label><input id="color" type="color" value="#e10000"></div>
+<div><label for="gap">Отступ в спрайт-листе (px)</label><input id="gap" type="number" min="0" max="32" value="2"></div>
+</div>
+<label><input id="transparent" type="checkbox" checked style="width:auto"> Прозрачный фон</label>
+<div class="actions"><button id="generate">Сгенерировать символы</button><button id="sheet" class="secondary" disabled>Скачать общий спрайт-лист PNG</button><button id="json" class="secondary" disabled>Скачать таблицу символов JSON</button><button id="individual" class="secondary" disabled>Скачать все PNG по отдельности</button><button id="zip" class="secondary" disabled>Скачать всё одним ZIP</button></div>
+<div id="status" aria-live="polite"></div>
+</div>
+<div class="panel"><b>Предпросмотр</b><p class="note">Каждая карточка — отдельное изображение символа. Нажми на карточку, чтобы скачать только этот символ.</p><div id="preview"></div></div>
+<div class="panel"><b>Как использовать в Scratch / PenguinMod</b>
+<ol><li>Сгенерируй символы и скачай отдельные PNG.</li><li>Импортируй PNG в костюмы одного спрайта. Имя костюма можно задать по таблице JSON.</li><li>В диалоговой системе находи номер символа в строке и переключай костюм на соответствующий.</li></ol>
+<p class="note">Важно: браузер может попросить разрешить множественные загрузки. Для большого набора скачивание по отдельности займёт время. Общий спрайт-лист удобен для хранения, но Scratch не разрежет его автоматически на костюмы.</p></div>
+</main>
+<script src="app.js"></script></body></html>
